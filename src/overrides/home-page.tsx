@@ -17,15 +17,6 @@ function excerpt(text?: string | null, max = 160) {
   return value.length > max ? value.slice(0, max - 3).trimEnd() + '...' : value
 }
 
-function formatDate(dateStr?: string | null) {
-  if (!dateStr) return ''
-  return new Date(dateStr).toLocaleDateString('en-US', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  })
-}
-
 function getCategoryLabel(post: { content?: unknown }) {
   const content = post.content && typeof post.content === 'object' ? (post.content as Record<string, unknown>) : {}
   return typeof content.category === 'string' && content.category.trim() ? content.category.trim() : 'Press Release'
@@ -112,9 +103,6 @@ export async function HomePageOverride() {
                     >
                       {getCategoryLabel(featured)}
                     </span>
-                    {featured.publishedAt ? (
-                      <span className="text-xs text-white/60">{formatDate(featured.publishedAt)}</span>
-                    ) : null}
                   </div>
                   <h2 className="mt-4 font-display text-2xl font-bold leading-snug text-white sm:text-3xl lg:text-[2rem]">
                     {featured.title}
@@ -239,9 +227,6 @@ export async function HomePageOverride() {
                     <p className="mt-2 flex-1 text-xs leading-relaxed text-neutral-500">
                       {excerpt(post.summary, 100)}
                     </p>
-                    {post.publishedAt ? (
-                      <p className="mt-3 text-[10px] text-neutral-400">{formatDate(post.publishedAt)}</p>
-                    ) : null}
                   </Link>
                 ))}
               </div>
@@ -274,9 +259,6 @@ export async function HomePageOverride() {
                       {excerpt(post.summary, 140)}
                     </p>
                     <div className="mt-3 flex items-center gap-4">
-                      {post.publishedAt ? (
-                        <span className="text-xs text-neutral-400">{formatDate(post.publishedAt)}</span>
-                      ) : null}
                       <Link
                         href={`/press-releases/${post.slug}`}
                         className="text-xs font-semibold transition hover:opacity-70"
@@ -348,9 +330,6 @@ export async function HomePageOverride() {
                     >
                       {post.title}
                     </Link>
-                    {post.publishedAt ? (
-                      <p className="mt-1 text-[10px] text-neutral-400">{formatDate(post.publishedAt)}</p>
-                    ) : null}
                   </li>
                 ))}
               </ul>

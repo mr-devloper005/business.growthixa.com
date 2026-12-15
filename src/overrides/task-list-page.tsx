@@ -17,15 +17,6 @@ function excerpt(text?: string | null) {
   return value.length > 220 ? value.slice(0, 217).trimEnd() + '...' : value
 }
 
-function formatDate(dateStr?: string | null) {
-  if (!dateStr) return ''
-  return new Date(dateStr).toLocaleDateString('en-US', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  })
-}
-
 function getCategoryLabel(post: { content?: unknown }) {
   const content = post.content && typeof post.content === 'object' ? (post.content as Record<string, unknown>) : {}
   return typeof content.category === 'string' && content.category.trim() ? content.category.trim() : 'Press Release'
@@ -84,9 +75,6 @@ export async function TaskListPageOverride(_: { task: TaskKey; category?: string
                     >
                       {getCategoryLabel(post)}
                     </span>
-                    {post.publishedAt ? (
-                      <span className="text-xs text-neutral-400">{formatDate(post.publishedAt)}</span>
-                    ) : null}
                     {post.authorName ? (
                       <span className="text-xs text-neutral-400">by {post.authorName}</span>
                     ) : null}
